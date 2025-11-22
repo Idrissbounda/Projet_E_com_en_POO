@@ -1,0 +1,64 @@
+<?php
+include './public/header.php';
+$films =getproduitsBySession();
+if(isset($_POST['modifier'])){
+    $id = $_POST['id_produits'];
+    $quantiteDemander = $_POST['quantiterDemander'];
+    ajouterElementPanier($id,$quantiteDemander);
+}
+
+?>
+
+<form method="post">
+<main>
+    <section>
+        <h1>Panier</h1>
+        <table class="table table-dark">
+            <thead>
+                <tr>
+                <th scope="col"></th>
+                <th scope="col">Nom</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Nom de Place</th>
+                <th scope="col">Nom de Place Demander</th>
+                <th scope="col">Date de passage</th>
+                <th scope="col">Description</th>
+                <th scope="col" class="bg-transparent">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($produits as $idproduits=> $quantite) {
+                    $film = getproduitsById($idproduits);
+                    ?>
+                    
+               
+                <tr>
+                <th scope="row"><input type="hidden" name="id_produits" value="<?php echo $produits['id']?>"></th>
+                <td><?php echo $produits['nom']; ?></td>
+                <td><?php echo $produits['prix']; ?></td>
+                <td><?php echo $produits['nombre_de_place']; ?></td>
+                <td><input type="number" min='1' max="<?php echo $produits['nombre_de_place']?>" name="quantiterDemander" value="<?php echo $quantite?>"></td>
+                <td><?php echo $produits['date_passage']; ?></td>
+                
+                <td><?php echo $produits['description']; ?></td>
+                <td class="row bg-transparent">
+                    <div class="col-4 m-2">
+                        <button name="modifier" type="submit"  class="btn btn-success">
+                        
+                        <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+                    <div class="col-4 m-2">
+                        <a href=<?php echo "supprimerproduitsPanier.php?id=".$produits['id']?> class="btn btn-danger">
+                        <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </td>
+                </tr>
+                <?php  }  ?>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</form>
